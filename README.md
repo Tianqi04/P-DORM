@@ -18,7 +18,8 @@ Official code for the ICLR 2027 paper **P-DORM: Parameter-Wise Dynamic Optimizer
 
 ## News
 
-- **P-DORM is accepted to ICLR 2027.** The official code is released in this repository.
+- **2026.12.21** The official code is released in this repository.
+- **2026.12.17** P-DORM is accepted to ICLR 2027.
 
 ## Repository layout
 
