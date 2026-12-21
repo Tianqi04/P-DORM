@@ -1,10 +1,5 @@
 # P-DORM: Parameter-Wise Dynamic Optimizer-State Reset for Test-Time Adaptation
 
-![ICLR 2027](https://img.shields.io/badge/ICLR-2027-blue)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C)
-
 Official code for the ICLR 2027 paper **P-DORM: Parameter-Wise Dynamic Optimizer-State Reset for Test-Time Adaptation**.
 
 ## News
