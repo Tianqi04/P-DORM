@@ -20,64 +20,6 @@ Official code for the ICLR 2027 paper **P-DORM: Parameter-Wise Dynamic Optimizer
 
 - **P-DORM is accepted to ICLR 2027.** The official code is released in this repository.
 
-## Highlights
-
-- **Plug-and-play optimizer wrapper.** P-DORM plugs into any gradient-based TTA method and any of
-  the five optimizer families studied in the paper: Adam, SGD (with momentum), RMSProp (with
-  momentum), AdaBelief, and Lion. It requires no changes to the adaptation loss, network
-  architecture, or data pipeline.
-- **Directional Gradient Alignment Criterion.** For each parameter tensor, P-DORM compares the
-  current gradient with the optimizer's own pre-update direction and standardizes the cosine
-  alignment against tensor-specific online statistics, forming an anomaly score.
-- **Parameter-Aware Threshold Allocation.** A per-tensor FIFO window of anomaly scores gives a
-  background mean and standard deviation; the reset threshold uses a tensor-specific coefficient
-  that is slightly lower for smaller modules and higher for larger modules while preserving the
-  network-wide mean.
-- **Optimizer-state reset only.** When a tensor triggers, P-DORM clears only that tensor's
-  optimizer state (e.g. first moment and momentum buffer, with optional partial retention of the
-  second moment for Adam-family optimizers). Model parameters are never reverted.
-- **Broad evaluation.** The paper evaluates P-DORM on four datasets (CIFAR-10-C, CIFAR-100-C,
-  ImageNet-C, DomainNet-126), six TTA methods (TENT, DeYO, CoME, BufferTTA, EATA-C, RDumb), five
-  optimizer families, and five test-stream protocols (TTA, CTTA, GTTA, PTTA, and Mixed-domain TTA).
-
-<p align="center">
-  <img src="assets/figure1.png" alt="Optimizer-state reset across five optimizers" width="70%">
-</p>
-
-<p align="center"><em>
-Figure 1 (paper): error rates of TENT on ImageNet-C under the CTTA setting with Pure, P-DORM, and
-Boundary-Oracle across five optimizers. Lower is better. Boundary-Oracle is a diagnostic
-intervention that receives the known domain boundaries and is not part of this repository.
-</em></p>
-
-## Method at a glance
-
-For a trainable parameter tensor with current gradient $g^t$ and pre-update optimizer direction
-$u^{t-1}$:
-
-$$
-C^t = \frac{\langle g^t, u^{t-1} \rangle}{\lVert g^t \rVert_2 \, \lVert u^{t-1} \rVert_2},
-\qquad
-Z^t = \frac{E^{t-1} - C^t}{\sqrt{V^{t-1}} + \varepsilon_{\mathrm{var}}},
-$$
-
-where $E$ and $V$ are exponential moving estimates of the alignment center and variance. The
-anomaly score is standardized per tensor, because raw alignment has tensor-dependent location and
-scale (see the paper and its appendix). A per-tensor FIFO window of non-triggering scores gives
-background statistics $\mu, \sigma$, and a reset is triggered when
-
-$$
-n^{t-1} \ge W_{\min}
-\quad \text{and} \quad
-Z^t > \mu^{t-1} + k_l \sigma^{t-1},
-$$
-
-where $W_{\min}$ is the cold-start gate and $k_l$ is the parameter-aware threshold coefficient
-($k_0 = 2.5$, $\lambda = 0.5$ by default). On a trigger, only the state of the triggered tensor is
-reset; the model weights $\theta$ are kept. Defaults: $W = 100$, $W_{\min} = 15$,
-$\tau_v = 0.5$ for Adam/RMSProp/AdaBelief (the TENT configs use $0.4$), and
-$\varepsilon_{\mathrm{var}} = 10^{-4}$.
-
 ## Repository layout
 
 ```text
@@ -104,9 +46,7 @@ $\varepsilon_{\mathrm{var}} = 10^{-4}$.
 ├── models/                       # backbone builders (torchvision / timm / DomainNet-126 ckpts)
 ├── datasets/                     # data loading for all benchmarks (incl. domain lists)
 ├── augmentations/                # augmentation transforms (used by the data pipeline)
-├── robustbench/                  # vendored subset of RobustBench (model zoo / CIFAR-C loaders)
-├── docs/lr_table.csv             # per-cell frozen learning rates for the paper's main tables
-└── assets/figure1.png            # paper Figure 1
+└── robustbench/                  # vendored subset of RobustBench (model zoo / CIFAR-C loaders)
 ```
 
 For every dataset directory, the Pure and P-DORM configs cover all six adaptation methods. The
@@ -229,23 +169,12 @@ by `test_time.py`.
 
 Main-table numbers in the paper are five-seed means. For every
 `(dataset, backbone, optimizer, method, test stream)` cell, **the Pure and P-DORM arms share a
-single frozen learning rate**, and the value depends on the cell. The complete 336-cell table used
-for the paper's main results is provided as [`docs/lr_table.csv`](docs/lr_table.csv):
+single frozen learning rate**, and the value depends on the cell. Pass the learning rate explicitly
+on the command line (`OPTIM.LR ...`): the learning rates stored in the YAML files are only runnable
+defaults, not the per-cell frozen values. Use the five seeds `{1, 2, 3, 7, 14}` via `RNG_SEED`, and
+average the resulting `mean error` values.
 
-| Column | Meaning |
-|--------|---------|
-| `dataset` | value of `CORRUPTION.DATASET` (`cifar10_c`, `cifar100_c`, `imagenet_c`, `domainnet126`) |
-| `backbone` | source model (`WideResNet-28-10`, `ResNeXt-29`, `ResNet-50`, `ViT-B/16`) |
-| `optimizer` | value of `OPTIM.METHOD` (`Adam` or `SGD`) |
-| `method` | adaptation method (`TENT`, `DeYO`, `CoME`, `BufferTTA`, `EATA-C`, `RDumb`) |
-| `setting` | value of `SETTING` (`reset_each_shift`, `continual`, `gradual`, `correlated`, `mixed_domains`) |
-| `lr` | value of `OPTIM.LR` shared by the Pure and P-DORM arms of the cell |
-
-Pass the table's `lr` explicitly on the command line (`OPTIM.LR ...`): the learning rates stored in
-the YAML files are only runnable defaults, not the per-cell frozen values above. Use the five seeds
-`{1, 2, 3, 7, 14}` via `RNG_SEED`, and average the resulting `mean error` values.
-
-Example — CIFAR-10-C, TENT, Adam, CTTA (from `docs/lr_table.csv`: `lr = 5e-4`):
+Example — CIFAR-10-C, TENT, Adam, CTTA (lr = 5e-4):
 
 ```bash
 # P-DORM arm
@@ -262,7 +191,7 @@ python test_time.py --cfg cfgs/cifar10_c/tent.yaml \
 Other examples:
 
 ```bash
-# SGD arm (CIFAR-10-C, TENT, SGD, CTTA => lr = 2e-3 from docs/lr_table.csv)
+# SGD arm (CIFAR-10-C, TENT, SGD, CTTA => lr = 2e-3)
 python test_time.py --cfg cfgs/cifar10_c/Ours_compare/tent_ours.yaml \
     MODEL.ADAPTATION tent_ours SETTING continual OPTIM.METHOD SGD \
     OPTIM.MOMENTUM 0.98 OPTIM.LR 2e-3 RNG_SEED 1 SAVE_DIR ../output
