@@ -347,10 +347,6 @@ optimizer.set_param_names(model.parameters(),
 #   loss.backward(); optimizer.step(); optimizer.zero_grad()
 ```
 
-## Citation
-
-Citation information (BibTeX, OpenReview / arXiv links) will be added soon.
-
 ## Acknowledgements
 
 This repository builds on a test-time adaptation evaluation harness and uses a vendored subset of
@@ -361,3 +357,7 @@ EATA-C, CoME, BufferTTA, RDumb, and RobustBench for releasing their code and che
 
 Released under the MIT License (see [LICENSE](LICENSE)). The `conf.py` header retains the
 attribution of the upstream scaffolding it was built on.
+
+## Citation
+
+Citation information (BibTeX, OpenReview / arXiv links) will be added soon.
