@@ -349,16 +349,7 @@ optimizer.set_param_names(model.parameters(),
 
 ## Citation
 
-If you find this code or the paper useful, please cite:
-
-```bibtex
-@inproceedings{pdorm2027,
-  title     = {P-DORM: Parameter-Wise Dynamic Optimizer-State Reset for Test-Time Adaptation},
-  author    = {Xu, Tianqi and others},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
-}
-```
+Citation information (BibTeX, OpenReview / arXiv links) will be added soon.
 
 ## Acknowledgements
 
