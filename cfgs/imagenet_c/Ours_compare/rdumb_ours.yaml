@@ -1,0 +1,50 @@
+MODEL:
+  ADAPTATION: rdumb_ours
+  ARCH: resnet50
+TEST:
+  BATCH_SIZE: 64
+CORRUPTION:
+  DATASET: imagenet_c
+  SEVERITY:
+    - 5
+  TYPE:
+    - gaussian_noise
+    - shot_noise
+    - impulse_noise
+    - defocus_blur
+    - glass_blur
+    - motion_blur
+    - zoom_blur
+    - snow
+    - frost
+    - fog
+    - brightness
+    - contrast
+    - elastic_transform
+    - pixelate
+    - jpeg_compression
+OPTIM:
+  METHOD: Adam
+  STEPS: 1
+  BETA: 0.9
+  LR: 1e-3
+  WD: 0.
+# ==========================================
+# ==========================================
+RDUMB:
+  RESET_EVERY: 320
+  H0_FACTOR: 0.4             # H0 = 0.4 * ln(C)
+  MARGIN_D0: 0.4
+  EMA_MOMENTUM: 0.9
+# ==========================================
+# ==========================================
+OURS:
+  ADATTA_BETA_STAT: 0.9
+  ADATTA_K: 2.5
+  ADATTA_W: 100
+  ADATTA_W_MIN: 15
+  ADATTA_C_LOW: 1.0
+  ADATTA_TAU_V: 0.5
+  ADATTA_V612: True
+  ADATTA_K_DYN: small
+  ADATTA_K_LAMBDA: 0.5

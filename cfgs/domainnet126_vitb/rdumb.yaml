@@ -1,0 +1,26 @@
+MODEL:
+  ADAPTATION: rdumb
+  ARCH: vit_base_patch16_224.augreg_in21k_ft_in1k
+TEST:
+  BATCH_SIZE: 64
+CORRUPTION:
+  DATASET: domainnet126
+  SEVERITY:
+    - 1
+  TYPE:
+    - clipart
+    - painting
+    - sketch
+OPTIM:
+  METHOD: Adam
+  STEPS: 1
+  BETA: 0.9
+  LR: 3e-4
+  WD: 0.
+
+RDUMB:
+  RESET_EVERY: 1000
+  H0_FACTOR: 0.4
+  MARGIN_D0: 0.4
+  EMA_MOMENTUM: 0.9
+CKPT_PATH: ../ckpt/domainnet126_vitb/best_real_vitb16_2020.pth

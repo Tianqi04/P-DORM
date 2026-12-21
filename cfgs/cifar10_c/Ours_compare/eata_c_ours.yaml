@@ -1,0 +1,40 @@
+MODEL:
+  ADAPTATION: eata_c_ours             # EATA-C + AdaTTA
+  ARCH: Standard
+TEST:
+  BATCH_SIZE: 200
+CORRUPTION:
+  DATASET: cifar10_c
+  SEVERITY:
+    - 5
+  TYPE:
+    - gaussian_noise
+    - shot_noise
+    - impulse_noise
+    - defocus_blur
+    - glass_blur
+    - motion_blur
+    - zoom_blur
+    - snow
+    - frost
+    - fog
+    - brightness
+    - contrast
+    - elastic_transform
+    - pixelate
+    - jpeg_compression
+OPTIM:
+  METHOD: Adam
+  STEPS: 1
+  BETA: 0.9
+  LR: 1e-3
+  WD: 0.
+EATA_C:
+  MARGIN_E0: 0.4
+  MARGIN_D0: 0.5
+  STOCHASTIC_DEPTH_RATIO: 0.2
+  CONSISTENCY_SMOOTH_P: 0.5
+  ENTROPY_ALPHA: 1.0
+OURS:
+  ADATTA_BETA_STAT: 0.9
+  ADATTA_TAU_V: 0.5

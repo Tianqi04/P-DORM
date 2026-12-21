@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Experiment artifacts
+*.log
+*.tsv
+*.npy.out
+outputs/
+results/
+logs/
+*.pth
+*.ckpt
+
+# Environments / IDE / OS
+.env
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

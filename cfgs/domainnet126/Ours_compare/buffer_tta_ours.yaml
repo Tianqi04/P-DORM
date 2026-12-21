@@ -1,0 +1,31 @@
+CKPT_PATH: ../ckpt/domainnet126/best_real_2020.pth
+MODEL:
+  ADAPTATION: buffer_tta_ours
+  ARCH: resnet50
+TEST:
+  BATCH_SIZE: 64
+CORRUPTION:
+  DATASET: domainnet126
+  SEVERITY:
+    - 1
+  TYPE:
+    - clipart
+    - painting
+    - sketch
+OPTIM:
+  METHOD: Adam
+  STEPS: 1
+  BETA: 0.9
+  LR: 3e-4
+  WD: 0.
+
+BUFFER:
+  WITH_BN: False
+  ALPHA_INIT: 1e-5
+
+OURS:
+  ADATTA_V612: True
+  ADATTA_K_DYN: small
+  ADATTA_K_LAMBDA: 0.5
+  ADATTA_TAU_V: 0.5
+  ADATTA_SENSOR_SOURCE: optimizer

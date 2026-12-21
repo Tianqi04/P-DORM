@@ -1,0 +1,22 @@
+CKPT_PATH: ../ckpt/domainnet126_vitb/best_real_vitb16_2020.pth
+MODEL:
+  ADAPTATION: eata_c
+  ARCH: vit_base_patch16_224.augreg_in21k_ft_in1k
+TEST:
+  BATCH_SIZE: 64
+CORRUPTION:
+  DATASET: domainnet126
+  SEVERITY:
+    - 1
+  TYPE:
+    - clipart
+    - painting
+    - sketch
+OPTIM:
+  METHOD: Adam
+  STEPS: 1
+  BETA: 0.9
+  LR: 0.001
+  WD: 0.
+EATA_C:
+  MARGIN_E0: 1.93

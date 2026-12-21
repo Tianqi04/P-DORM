@@ -1,0 +1,46 @@
+MODEL:
+  ADAPTATION: deyo_ours               # DeYO + AdaTTA
+  ARCH: Standard
+TEST:
+  BATCH_SIZE: 200
+CORRUPTION:
+  DATASET: cifar10_c
+  SEVERITY:
+    - 5
+  TYPE:
+    - gaussian_noise
+    - shot_noise
+    - impulse_noise
+    - defocus_blur
+    - glass_blur
+    - motion_blur
+    - zoom_blur
+    - snow
+    - frost
+    - fog
+    - brightness
+    - contrast
+    - elastic_transform
+    - pixelate
+    - jpeg_compression
+OPTIM:
+  METHOD: Adam
+  STEPS: 1
+  BETA: 0.9
+  LR: 1e-3
+  WD: 0.
+DEYO:
+  MARGIN_ENT: 0.5
+  AUG_TYPE: "patch"
+  OCCLUSION_SIZE: 16
+  ROW_START: 8
+  COLUMN_START: 8
+  PATCH_LEN: 8
+  FILTER_PLPD: True
+  PLPD_THRESHOLD: 0.1
+  REWEIGHT_ENT: 0.0
+  REWEIGHT_PLPD: 0.0
+  MARGIN: 0.5
+OURS:
+  ADATTA_BETA_STAT: 0.9
+  ADATTA_TAU_V: 0.5
