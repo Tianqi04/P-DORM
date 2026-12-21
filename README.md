@@ -7,15 +7,6 @@
 
 Official code for the ICLR 2027 paper **P-DORM: Parameter-Wise Dynamic Optimizer-State Reset for Test-Time Adaptation**.
 
-> Test-time adaptation (TTA) adapts deployed models to unlabeled test streams by optimizing
-> unsupervised objectives on incoming batches. These updates commonly rely on stateful optimizers
-> that accumulate gradient history. P-DORM is a plug-and-play wrapper for such optimizers: it
-> detects stale optimizer history online and resets the corresponding tensor-specific optimizer
-> state, without reverting adapted model parameters or modifying the adaptation objective or
-> network architecture.
-
-📄 **Paper:** *P-DORM: Parameter-Wise Dynamic Optimizer-State Reset for Test-Time Adaptation* (ICLR 2027). OpenReview / arXiv links will be added here once available.
-
 ## News
 
 - **2026.12.21** The official code is released in this repository.
