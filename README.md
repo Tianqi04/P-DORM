@@ -280,8 +280,14 @@ optimizer.set_param_names(model.parameters(),
 ## Acknowledgements
 
 This repository builds on a test-time adaptation evaluation harness and uses a vendored subset of
-[RobustBench](https://github.com/RobustBench/robustbench). We thank the authors of TENT, DeYO,
-EATA-C, CoME, BufferTTA, RDumb, and RobustBench for releasing their code and checkpoints.
+[RobustBench](https://github.com/RobustBench/robustbench). We thank the authors of
+[TENT](https://github.com/DequanWang/tent),
+[DeYO](https://github.com/Jhyun17/DeYO),
+[EATA-C](https://github.com/mr-eggplant/EATA),
+[CoME](https://github.com/BlueWhaleLab/COME),
+[BufferTTA](https://github.com/hyeongyu-kim/Buffer_TTA),
+[RDumb](https://github.com/oripress/CCC), and
+[RobustBench](https://github.com/RobustBench/robustbench) for releasing their code and checkpoints.
 
 ## License
 
