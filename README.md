@@ -2,6 +2,8 @@
 
 Official code for the ICLR 2027 paper **P-DORM: Parameter-Wise Dynamic Optimizer-State Reset for Test-Time Adaptation**.
 
+📄 **Project Page:** [P-DORM Project Page](https://tianqi04.github.io/P-DORM-page/)
+
 ## News
 
 - **2026.12.21** The official code is released in this repository.
